@@ -43,14 +43,9 @@ npm run start
 ```
 
 ## Vercel deployment
-1. Replace placeholders and get approval.
-2. Confirm the Git remote and branch history before pushing. Do not overwrite remote commits.
-3. Create or verify your local folder at `/Users/nezz/Desktop/Git/Antigravity/Chris Ceramics`.
-4. Push the approved `main` branch to `https://github.com/Nezz77/Newns-Ceramics.git`.
-5. Import the repository into Vercel. Choose Next.js, root directory `./`, install command `npm ci`, build command `npm run build`.
-6. Configure the environment variables. Deploy, test galleries and enquiry delivery, then set the approved canonical URL and enable indexing.
-7. Connect a domain if desired; confirm applicable Vercel plan terms.
 
-No account, email service or production deployment is created by this source code.
+The Vercel project `newns-ceramics` tracks the `main` branch of [Nezz77/Newns-Ceramics](https://github.com/Nezz77/Newns-Ceramics). Push changes to `main` to trigger a production build. Vercel publishes successful builds at [newns-ceramics.vercel.app](https://newns-ceramics.vercel.app).
+
+Check the commit SHA and build status in [Vercel Deployments](https://vercel.com/nezz77/newns-ceramics/deployments). Keep production credentials in Vercel environment variables and local credentials in the ignored `.env.local` file.
 
 To repeat the automated smoke tests, start the production server and run `npm run test:http`. For browser tests, run `npx playwright install chromium` followed by `npm run test:browser`; optionally set `CHROMIUM_PATH` to an existing compatible executable. 
