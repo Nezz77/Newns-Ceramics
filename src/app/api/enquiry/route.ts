@@ -5,7 +5,8 @@ export const runtime="nodejs";
 export async function POST(request:Request){
  try{
   const origin=request.headers.get("origin");
-  if(origin && new URL(origin).host!==new URL(request.url).host)return NextResponse.json({error:"Invalid request."},{status:403});
+  const host=request.headers.get("host") || new URL(request.url).host;
+  if(origin && new URL(origin).host!==host)return NextResponse.json({error:"Invalid request."},{status:403});
   const body=await request.text();
   if(body.length>18000)return NextResponse.json({error:"Your message is too long."},{status:413});
   let payload:unknown;try{payload=JSON.parse(body)}catch{return NextResponse.json({error:"Invalid enquiry."},{status:400})}

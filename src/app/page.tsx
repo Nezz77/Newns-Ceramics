@@ -11,7 +11,7 @@ export default function Home(){return <>
  <p>Discover a collection of handcrafted ceramics that brings together everyday functionality, artistic expression and the individual character of clay.</p>
  <div className="button-row"><Link className="button primary" href="/utilitarian-ware">Explore Utilitarian Ware</Link><Link className="button outline" href="/houses">Discover Houses</Link></div>
 </div></section>
-<section className="container section collections"><div className="section-header"><h2>Explore the Collections</h2><p>Two ways to discover the expressive possibilities of clay.</p></div>
+<section className="container section collections"><div className="section-header"><h2>Explore the Collections</h2></div>
 <div className="collection-grid">
  <article><Link href="/utilitarian-ware" className="collection-image"><Photo src="/images/ceramics/ware.webp" alt="Illustrative collection of bowls, mugs and a pitcher" priority/></Link><div className="collection-copy"><h3><Link href="/utilitarian-ware">Utilitarian Ware</Link></h3><p>Thoughtfully crafted ceramics that bring character, warmth and individuality to everyday rituals.</p><Link className="text-link" href="/utilitarian-ware">Explore Collection</Link></div></article>
  <article><Link href="/houses" className="collection-image"><Photo src="/images/ceramics/houses.webp" alt="Illustrative group of handmade ceramic houses" priority/></Link><div className="collection-copy"><h3><Link href="/houses">Houses</Link></h3><p>Distinctive ceramic houses exploring architectural forms, texture, imagination and the charm of small spaces.</p><Link className="text-link" href="/houses">Explore Collection</Link></div></article>

@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 import {site} from "@/data/site";
 export const metadata:Metadata = {
  title:{default:site.name,template:"%s | Chris Newns Ceramics"},description:site.description,
- ...(process.env.NEXT_PUBLIC_SITE_URL?{metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL)}:{}),
+ metadataBase:new URL(process.env.NEXT_PUBLIC_SITE_URL||"http://localhost:3000"),
  openGraph:{type:"website",title:site.name,description:site.description,images:[{url:"/images/branding/logo.png",width:2172,height:724,alt:site.name}]},
  robots: {index:process.env.SITE_INDEXABLE === "true",follow:process.env.SITE_INDEXABLE === "true"}
 };

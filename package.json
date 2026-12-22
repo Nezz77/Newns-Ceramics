@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:http": "node tests/http.mjs",
+    "test:browser": "node tests/smoke.mjs"
   },
   "repository": {
     "type": "git",

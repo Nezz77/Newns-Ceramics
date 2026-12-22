@@ -28,7 +28,7 @@ button{cursor:pointer}
 .skip-link{position:absolute;left:14px;top:8px;background:white;padding:12px;z-index:100;transform:translateY(-150%)}
 .skip-link:focus{transform:none}
 .patterned{position:relative;isolation:isolate;background:white;overflow:hidden}
-.patterned:before{content:"";position:absolute;inset:0;z-index:-1;background:url("/images/branding/doodle.png") center / cover no-repeat;filter:grayscale(1);opacity:.105}
+.patterned:before{content:"";position:absolute;inset:0;z-index:-1;background:url("/images/branding/doodle.webp") center / cover no-repeat;filter:grayscale(1);opacity:.105}
 .hero{border-bottom:1px solid var(--line)}
 .hero-content{min-height:570px;max-width:1000px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px 0 68px}
 .hero-logo{width:clamp(190px,25vw,320px);margin-bottom:18px}
@@ -140,9 +140,15 @@ button{cursor:pointer}
 .form-error,.form-success{padding:12px;border:1px solid var(--line);font-size:14px;margin:0}
 .form-error{color:#9b3427;background:#fff6f5}
 .form-success{color:#375a3a;background:#f1f7f1}
-.contact-aside-art{height:170px;background:url("/images/branding/doodle.png") center / cover;filter:grayscale(1);opacity:.2;margin-top:35px}
+.contact-aside-art{height:170px;background:url("/images/branding/doodle.webp") center / cover;filter:grayscale(1);opacity:.2;margin-top:35px}
 .contact-grid .caption a{text-decoration:underline}
 @media(max-width:1024px){.container,.header-inner{width:calc(100% - 64px)}.header-logo{width:195px}.main-nav{gap:23px}.section{padding-block:65px}.gallery{gap:36px 20px}.hero-content{min-height:530px}.houses-intro{gap:35px}}
 @media(max-width:760px){.container,.header-inner{width:calc(100% - 36px)}.header-inner{min-height:72px;gap:12px}.header-logo{width:190px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:20px 24px 25px;flex-direction:column;align-items:stretch;gap:3px}.main-nav.open{display:flex}.main-nav a{padding:11px 0}.main-nav a::after{right:auto;width:50px}.hero-content{min-height:470px;padding:46px 0}.hero-logo{max-width:245px}.hero h1{font-size:clamp(2.65rem,10vw,4rem)}.hero p{font-size:15px;max-width:420px}.hero .button{width:100%;max-width:310px}.hero .button-row{width:100%;gap:8px}.section{padding-block:48px}.section-header{margin-bottom:24px}.collection-grid,.studio-grid,.about-grid,.contact-grid,.detail-grid,.houses-intro{grid-template-columns:1fr;gap:32px}.collection-grid{gap:34px}.collection-copy{padding-top:16px}.collection-copy h3{font-size:2.2rem}.collection-copy p{margin-bottom:10px}.studio-section{padding-block:38px}.studio-grid .photo{aspect-ratio:1.45}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.piece h3{font-size:1.35rem}.piece-copy>p:not(.piece-category){font-size:13px}.piece .text-link{font-size:13px}.banner-content{padding-block:48px}.footer{padding-top:36px}.footer-grid{grid-template-columns:1fr 1fr;gap:22px}.footer-grid>div:first-child{grid-column:span 2}.footer-bottom{flex-wrap:wrap}.page-heading .container{padding-block:45px}.page-heading h1{margin-bottom:14px}.page-heading p{font-size:16px}.filter-bar{gap:8px 17px;margin-top:18px}.filter-bar button{font-size:13px;padding-block:7px}.houses-intro{padding-top:35px}.houses-intro .photo{aspect-ratio:1.2}.houses-intro h1{font-size:3.8rem}.houses-intro p{font-size:16px}.detail-copy{padding-top:0}.about-grid .photo{aspect-ratio:1.25}.form-pair{grid-template-columns:1fr}.contact-grid aside{border-top:1px solid var(--line);padding-top:30px}}
 @media(max-width:380px){.gallery{grid-template-columns:1fr}.hero h1{font-size:2.65rem}.collection-copy h3{font-size:1.85rem}.footer-grid{grid-template-columns:1fr}.footer-grid>div:first-child{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.photo-fallback{height:100%;display:grid;place-items:center;font-size:13px;color:var(--muted);padding:20px;text-align:center}
+.houses-gallery .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px;align-items:start}
+.houses-gallery .piece:first-child .photo{aspect-ratio:4/5}
+.houses-gallery .piece:nth-child(even) .photo{aspect-ratio:5/4}
+@media(max-width:760px){.houses-gallery .gallery{gap:30px 14px}}
+@media(max-width:380px){.houses-gallery .gallery{grid-template-columns:1fr}}

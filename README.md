@@ -52,3 +52,5 @@ npm run start
 7. Connect a domain if desired; confirm applicable Vercel plan terms.
 
 No account, email service or production deployment is created by this source code.
+
+To repeat the automated smoke tests, start the production server and run `npm run test:http`. For browser tests, run `npx playwright install chromium` followed by `npm run test:browser`; optionally set `CHROMIUM_PATH` to an existing compatible executable. 
