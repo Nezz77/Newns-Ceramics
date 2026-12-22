@@ -1,3 +1,4 @@
+import WheelFilm from "@/components/WheelFilm";
 import Image from "next/image";
 import Link from "next/link";
 import Photo from "@/components/Photo";
@@ -13,10 +14,10 @@ export default function Home(){return <>
 </div></section>
 <section className="container section collections"><div className="section-header"><h2>Explore the Collections</h2></div>
 <div className="collection-grid">
- <article><Link href="/utilitarian-ware" className="collection-image"><Photo src="/images/ceramics/ware.webp" alt="Illustrative collection of bowls, mugs and a pitcher" priority/></Link><div className="collection-copy"><h3><Link href="/utilitarian-ware">Utilitarian Ware</Link></h3><p>Thoughtfully crafted ceramics that bring character, warmth and individuality to everyday rituals.</p><Link className="text-link" href="/utilitarian-ware">Explore Collection</Link></div></article>
- <article><Link href="/houses" className="collection-image"><Photo src="/images/ceramics/houses.webp" alt="Illustrative group of handmade ceramic houses" priority/></Link><div className="collection-copy"><h3><Link href="/houses">Houses</Link></h3><p>Distinctive ceramic houses exploring architectural forms, texture, imagination and the charm of small spaces.</p><Link className="text-link" href="/houses">Explore Collection</Link></div></article>
-</div><p className="caption image-disclaimer">Illustrative photography for the website preview; not photographs of Chris Newns’ work.</p></section>
-<section className="studio-section"><div className="container studio-grid"><Photo src="/images/ceramics/studio.webp" alt="Illustrative photograph of hands working clay on a pottery wheel"/><div><h2>The Art of Working with Clay</h2><p>Chris Newns Ceramics explores the relationship between form, texture and function. From everyday vessels to sculptural houses, each collection celebrates the expressive possibilities of clay and the distinctive character of handmade objects.</p><Link href="/about" className="text-link">Meet the Artist</Link></div></div></section>
-<section className="container section"><div className="section-header"><h2>Featured Ceramics</h2><p>Illustrative pieces to be replaced with the artist’s own collection before launch.</p></div><Gallery pieces={ceramics.filter(p=>p.featured)}/></section>
+ <article><Link href="/utilitarian-ware" className="collection-image"><Photo src="/studio/IMG_3359.webp" alt="Glazed cup and saucer" priority/></Link><div className="collection-copy"><h3><Link href="/utilitarian-ware">Utilitarian Ware</Link></h3><p>Thoughtfully crafted ceramics that bring character, warmth and individuality to everyday rituals.</p><Link className="text-link" href="/utilitarian-ware">Explore Collection</Link></div></article>
+ <article><Link href="/houses" className="collection-image"><Photo src="/studio/IMG_2923.webp" alt="Ceramic house with a recessed doorway" priority/></Link><div className="collection-copy"><h3><Link href="/houses">Houses</Link></h3><p>Distinctive ceramic houses exploring architectural forms, texture, imagination and the charm of small spaces.</p><Link className="text-link" href="/houses">Explore Collection</Link></div></article>
+</div></section>
+<section className="studio-section"><div className="container studio-grid"><WheelFilm/><div><p className="piece-category">Studio timelapse · 29 seconds</p><h2>At the wheel</h2><p>Watch Chris centre the clay, open the form and draw up the walls as the wheel turns.</p><Link href="/about" className="text-link">Meet the Artist</Link></div></div></section>
+<section className="container section"><div className="section-header"><h2>Featured Ceramics</h2></div><Gallery pieces={ceramics.filter(p=>p.featured)}/></section>
 <ContactBanner/>
 </>}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 const base=process.env.TEST_URL||"http://127.0.0.1:3000";
-for(const route of ["/","/utilitarian-ware","/houses","/about","/contact","/privacy","/collections/stoneware-mug","/collections/earth-glazed-bowl","/collections/glazed-plate","/collections/rustic-pitcher","/collections/cottage","/collections/townhouses","/robots.txt","/sitemap.xml","/missing"]){
+for(const route of ["/","/utilitarian-ware","/houses","/about","/contact","/privacy","/collections/blue-mug","/collections/cup-and-saucer","/collections/bowls","/collections/plates","/collections/lizards","/collections/shopfront","/collections/arched-house","/robots.txt","/sitemap.xml","/missing"]){
  const res=await fetch(base+route); assert.equal(res.status,route==="/missing"?404:200,route);console.log(res.status,route);
 }
 for(const [label,data,origin,wanted] of [

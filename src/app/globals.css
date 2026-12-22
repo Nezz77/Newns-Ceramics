@@ -152,3 +152,10 @@ button{cursor:pointer}
 .houses-gallery .piece:nth-child(even) .photo{aspect-ratio:5/4}
 @media(max-width:760px){.houses-gallery .gallery{gap:30px 14px}}
 @media(max-width:380px){.houses-gallery .gallery{grid-template-columns:1fr}}
+.wheel-film{display:block;width:min(100%,360px);height:auto;aspect-ratio:9/16;margin-inline:auto;background:var(--ink)}
+.thumbnail-row{flex-wrap:wrap}
+.detail-media .image-button .photo,.piece .photo,.houses-gallery .piece:nth-child(even) .photo{aspect-ratio:3/4}
+.collection-image .photo,.houses-intro .photo{aspect-ratio:1;object-position:center}
+.detail-media .image-button img{object-fit:contain}
+.lightbox .photo{width:100%;height:68vh;aspect-ratio:auto}
+.about-grid .caption{text-align:center}
