@@ -1,0 +1,9 @@
+import type {Metadata} from "next";
+import Link from "next/link";
+import {notFound} from "next/navigation";
+import {ceramics,collectionNames} from "@/data/ceramics";
+import Lightbox from "@/components/Lightbox";
+import Gallery from "@/components/Gallery";
+export function generateStaticParams(){return ceramics.map(piece=>({slug:piece.slug}))}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{const {slug}=await params;const piece=ceramics.find(p=>p.slug===slug);return piece?{title:piece.name,description:piece.description}:{}}
+export default async function Detail({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const piece=ceramics.find(p=>p.slug===slug);if(!piece)notFound();return <section className="container section"><Link href={"/"+piece.collection} className="text-link back-link">Back to {collectionNames[piece.collection]}</Link><div className="detail-grid"><Lightbox images={piece.images}/><div className="detail-copy"><p className="subtle">{collectionNames[piece.collection]}</p><h1>{piece.name}</h1><p>{piece.description}</p>{piece.isPlaceholder&&<p className="preview-notice">Illustrative reference. This is not a confirmed piece by Chris Newns. Details and availability will be added when supplied.</p>}<dl>{piece.dimensions&&<><dt>Dimensions</dt><dd>{piece.dimensions}</dd></>}{piece.materials&&<><dt>Materials</dt><dd>{piece.materials}</dd></>}{piece.glaze&&<><dt>Glaze</dt><dd>{piece.glaze}</dd></>}{piece.availability&&<><dt>Availability</dt><dd>{piece.availability}</dd></>}</dl><Link className="button primary" href={"/contact?collection="+piece.collection+"&piece="+encodeURIComponent(piece.name)}>Enquire About This Piece</Link></div></div><div className="section related"><h2>More from {collectionNames[piece.collection]}</h2><Gallery pieces={ceramics.filter(p=>p.collection===piece.collection&&p.slug!==piece.slug).slice(0,3)}/></div></section>}
