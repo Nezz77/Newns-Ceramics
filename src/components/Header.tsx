@@ -1,4 +1,5 @@
 "use client";
+import PageControls from "./PageControls";
 import Image from "next/image";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
@@ -14,5 +15,6 @@ export default function Header(){
     <nav id="site-nav" aria-label="Main navigation" className={open?"main-nav open":"main-nav"}>
       {navigation.map(item=><Link key={item.href} href={item.href} className={pathname===item.href?"active":""} aria-current={pathname===item.href?"page":undefined} onClick={()=>setOpen(false)}>{item.label}</Link>)}
     </nav>
+    <PageControls/>
   </div></header>
 }

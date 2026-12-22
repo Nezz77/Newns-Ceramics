@@ -15,4 +15,10 @@ export const metadata:Metadata = {
  openGraph:{type:"website",title:site.name,description:site.description,images:[{url:"/images/branding/logo.png",width:2172,height:724,alt:site.name}]},
  robots: {index:process.env.SITE_INDEXABLE === "true",follow:process.env.SITE_INDEXABLE === "true"}
 };
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><a className="skip-link" href="#content">Skip to content</a><Header/><main id="content">{children}</main><Footer/></body></html>}
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><head>
+  <script dangerouslySetInnerHTML={{__html:`(()=>{
+    let theme;
+    try { theme=localStorage.getItem("ceramics-theme"); } catch {}
+    document.documentElement.dataset.theme=theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  })()`}}/>
+</head><body><a className="skip-link" href="#content">Skip to content</a><Header/><main id="content">{children}</main><Footer/></body></html>}

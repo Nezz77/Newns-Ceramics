@@ -162,3 +162,47 @@ button{cursor:pointer}
 
 .artist-links{display:flex;align-items:flex-start;flex-direction:column;gap:14px}
 #featured{scroll-margin-top:80px}
+
+:root{--paper:#fff}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#1b1a18;--ink:#f4ede1;--muted:#c9c0b4;--line:#49443e;
+  --terracotta:#e7a37d;--stone:#272420;
+}
+[data-theme="dark"] :is(body,.site-header,.patterned,.skip-link,.button.outline,.lightbox,.main-nav){
+  background-color:var(--paper);border-color:var(--line)
+}
+[data-theme="dark"] :is(.header-logo img,.hero-logo,.footer-logo){filter:invert(1) hue-rotate(180deg)}
+[data-theme="dark"] .contact-aside-art{filter:invert(1) grayscale(1)}
+[data-theme="dark"] .patterned::before{filter:invert(1) grayscale(1);opacity:.19}
+[data-theme="dark"] :is(.photo,.button.outline:hover,.enquiry-form input,.enquiry-form select,.enquiry-form textarea){background:var(--stone);border-color:#746d64}
+[data-theme="dark"] .button.primary{color:var(--paper)}
+[data-theme="dark"] .button.primary:hover{background:var(--terracotta);border-color:var(--terracotta)}
+[data-theme="dark"] .form-error{color:#ffbdad;background:#39231f}
+[data-theme="dark"] .form-success{color:#b8dfb7;background:#233426}
+.header-logo{margin-right:auto}
+.theme-toggle,.back-top{
+  width:44px;height:44px;flex:none;border-radius:50%;color:var(--ink);
+  border:1px solid var(--line);background:var(--paper)
+}
+.theme-toggle svg,.back-top svg{margin:auto;width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle:hover,.back-top:hover{color:var(--terracotta)}
+.to-light,[data-theme="dark"] .to-dark{display:none}
+[data-theme="dark"] .to-light{display:block}
+.reading-progress{position:absolute;bottom:-1px;left:0;width:100%;height:3px;transform-origin:left;transform:scaleX(0);background:var(--terracotta);pointer-events:none}
+.back-top{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));right:18px;box-shadow:0 3px 14px #0002;border:3px solid transparent;
+  background:linear-gradient(var(--paper),var(--paper)) padding-box,conic-gradient(var(--terracotta) var(--progress,0deg),var(--line) 0) border-box}
+@media(max-width:960px){.header-inner{gap:14px}.main-nav{gap:16px}.header-logo{width:162px}}
+@media(max-width:760px){.menu-toggle{order:2}.header-inner{gap:6px}.main-nav{gap:3px}.header-logo{width:min(48vw,190px)}}
+
+/* Two fine wave fronts trail the edge of the new theme. */
+@property --wave{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes water-drop{from{--wave:0px}to{--wave:var(--reach)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){
+  animation:water-drop .82s cubic-bezier(.22,.55,.28,1) both;
+  mask-image:radial-gradient(circle at var(--origin),
+    black calc(var(--wave) - 46px),#000b calc(var(--wave) - 37px),
+    black calc(var(--wave) - 32px),black calc(var(--wave) - 16px),
+    #0003 calc(var(--wave) - 9px),#0009 calc(var(--wave) - 5px),transparent var(--wave));
+}
