@@ -262,3 +262,21 @@ button{cursor:pointer}
 @media(min-width:761px){.main-nav.open{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 .button.outline:not(:focus-visible){outline:none}
+
+.logo-intro:not([hidden]){
+  display:grid;place-items:center;position:fixed;inset:0;z-index:200;
+  animation:intro-timeout .2s 5s forwards;
+}
+.intro-sheet,.logo-intro canvas{position:absolute;inset:0;width:100%;height:100%}
+.intro-sheet{background:radial-gradient(ellipse at center,var(--paper) 20%,var(--stone))}
+.logo-intro img{position:relative;width:min(78vw,420px);height:auto}
+[data-theme="dark"] .logo-intro img{filter:invert(1) hue-rotate(180deg)}
+.intro-line{
+  position:absolute;top:calc(50% + min(13vw,70px) + 24px);
+  height:2px;width:112px;overflow:hidden;border-radius:2px;background:var(--line)
+}
+.intro-line::after{content:"";display:block;height:100%;background:var(--terracotta);transform-origin:left;animation:loading-line .8s ease-out both}
+.dissolving .intro-line{opacity:0;transition:opacity .2s}
+@keyframes loading-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes intro-timeout{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.logo-intro:not([hidden]){display:none}}

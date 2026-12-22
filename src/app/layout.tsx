@@ -1,3 +1,4 @@
+import LogoIntro from "@/components/LogoIntro";
 import {siteUrl} from "@/data/site";
 import type {Metadata} from "next";
 import "@fontsource/playfair-display/400.css";
@@ -21,4 +22,4 @@ export default function RootLayout({children}:{children:React.ReactNode}){return
     try { theme=localStorage.getItem("ceramics-theme"); } catch {}
     document.documentElement.dataset.theme=theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   })()`}}/>
-</head><body><a className="skip-link" href="#content">Skip to content</a><Header/><main id="content">{children}</main><Footer/></body></html>}
+</head><body><LogoIntro/><a className="skip-link" href="#content">Skip to content</a><Header/><main id="content">{children}</main><Footer/></body></html>}
